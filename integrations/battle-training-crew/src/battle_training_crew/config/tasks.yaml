@@ -1,0 +1,38 @@
+scout_task:
+  description: >
+    Read the battle.training ladder with battle_ladder and the record of
+    the bot '{bot_name}' with battle_bot. Report: the bot's current
+    rating and games played, the rating of the house-starter baseline it
+    must stay above, the top compositions on the ladder, and three
+    concrete tactical gaps a new controller should exploit.
+  expected_output: >
+    A short scouting report with the bot's rating/games, the baseline
+    rating to beat, the leading compositions, and three numbered
+    tactical gaps.
+  agent: scout
+
+engineer_task:
+  description: >
+    Read the arena rules and controller API with battle_rules and the
+    starter controller with battle_starter. Then write an original
+    JavaScript controller that answers the scout's three tactical gaps:
+    draft a squad within budget, navigate the generated terrain, focus
+    fire, and respect the API's per-tick command shape exactly. Output
+    only the JavaScript source of the controller.
+  expected_output: >
+    The complete JavaScript source of an original controller, saved to
+    output/controller.js.
+  agent: engineer
+
+field_task:
+  description: >
+    Field the engineered controller: upload output/controller.js as a
+    new version of '{bot_name}' with battle_upload_version (label
+    '{version_label}'), enrol the bot in '{ladder}' with
+    battle_enrol_ladder, then run battle_scrimmage against
+    'house:holder'. Report the arena's upload smoke-test result, the
+    enrolment confirmation, and the scrimmage outcome verbatim.
+  expected_output: >
+    A fielding report quoting the upload, enrolment and scrimmage
+    results returned by the arena.
+  agent: field_operator
